@@ -24,6 +24,9 @@ Single-package Go library providing TOCTOU-safe file writes via xxhash64 fingerp
 
 No Makefile; all commands are plain `go` toolchain. CI (`.github/workflows/ci.yml`) gates merges with test + race, lint, cross-compile (windows/amd64, darwin/amd64+arm64), `govulncheck`, and a drift guard (`go mod tidy -diff`, version-trio check, `pnpm install --frozen-lockfile`).
 
+- Plain `buildflow` is the canonical gate (`--dry-run --verbose` first); never overlap two
+  full BuildFlow runs (SQLITE_BUSY on every checkpoint).
+
 ## Structure
 
 Flat single-package layout — all source in the repository root:

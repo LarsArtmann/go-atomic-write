@@ -9,11 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- **`WriteIfChangedWithPerm(path, data, perm)`** — idempotent atomic writes with an explicit file permission, the same-gap fix for `WriteIfChanged` that `WriteFuncWithPerm` (v0.7.0) was for `WriteFunc`: `WriteIfChanged` always staged through `Write`/`WriteVerified`, so a first write landed 0644 no matter what, and a consumer wanting no-op re-runs AND a pinned mode had to hand-roll the fingerprint decision tree (including the `ErrConcurrentModification` race check). The variant runs the same decision tree: a first write is created with `perm`, a content change is staged with `perm` (the explicit permission takes precedence over the existing mode, no chmod-after-rename window), and an unchanged file is left completely untouched — a skipped write does not chmod, bump mtime, or trigger file watchers. Parameter order follows the package convention of putting the distinguishing argument last.
+- Nothing yet.
 
 ### Fixed
 
 - Nothing yet.
+
+## [0.8.0] - 2026-12-25
+
+### Added
+
+- **`WriteIfChangedWithPerm(path, data, perm)`** — idempotent atomic writes with an explicit file permission, the same-gap fix for `WriteIfChanged` that `WriteFuncWithPerm` (v0.7.0) was for `WriteFunc`: `WriteIfChanged` always staged through `Write`/`WriteVerified`, so a first write landed 0644 no matter what, and a consumer wanting no-op re-runs AND a pinned mode had to hand-roll the fingerprint decision tree (including the `ErrConcurrentModification` race check). The variant runs the same decision tree: a first write is created with `perm`, a content change is staged with `perm` (the explicit permission takes precedence over the existing mode, no chmod-after-rename window), and an unchanged file is left completely untouched — a skipped write does not chmod, bump mtime, or trigger file watchers. Parameter order follows the package convention of putting the distinguishing argument last.
+
+### Changed
+
+- **golangci-lint CI pin v2.14.0 → v2.16.0** — the local linter had drifted one finding ahead of CI: the newer bundled gosec flags the deliberate `0o755` parent-directory permission (G301) that the old pin could not see, so every local gate run was red while CI stayed green. The pin is aligned on v2.16.0 with a rationale-carrying suppression on the one deliberate call site; behavior is unchanged, and the drift lesson is recorded in AGENTS.md.
 
 ## [0.7.0] - 2026-11-23
 

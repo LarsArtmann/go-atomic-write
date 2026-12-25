@@ -181,22 +181,22 @@ if fp.Matches(currentData) {
 
 ## API
 
-| Symbol                            | Description                                                |
-| --------------------------------- | ---------------------------------------------------------- |
-| `Fingerprint`                     | `[8]byte` — xxhash64 digest of file content at read time   |
-| `Fingerprint.IsZero()`            | Returns `true` for zero-value (no prior file)              |
-| `Fingerprint.Matches(data)`       | Returns `true` if data produces the same fingerprint       |
-| `FingerprintFromBytes(data)`      | Computes fingerprint from raw bytes                        |
-| `FingerprintFile(path)`           | Computes fingerprint from a file (zero if nonexistent)     |
-| `Write(path, data)`               | Atomic write, no TOCTOU check (first write, single-writer) |
-| `WriteWithPerm(path, data, perm)` | Atomic write with explicit file permission                 |
-| `WriteVerified(path, data, fp)`   | Atomic write with fingerprint race-check                   |
-| `WriteIfChanged(path, data)`      | Writes only if content differs; returns `(changed, err)`   |
+| Symbol                                     | Description                                                |
+| ------------------------------------------ | ---------------------------------------------------------- |
+| `Fingerprint`                              | `[8]byte` — xxhash64 digest of file content at read time   |
+| `Fingerprint.IsZero()`                     | Returns `true` for zero-value (no prior file)              |
+| `Fingerprint.Matches(data)`                | Returns `true` if data produces the same fingerprint       |
+| `FingerprintFromBytes(data)`               | Computes fingerprint from raw bytes                        |
+| `FingerprintFile(path)`                    | Computes fingerprint from a file (zero if nonexistent)     |
+| `Write(path, data)`                        | Atomic write, no TOCTOU check (first write, single-writer) |
+| `WriteWithPerm(path, data, perm)`          | Atomic write with explicit file permission                 |
+| `WriteVerified(path, data, fp)`            | Atomic write with fingerprint race-check                   |
+| `WriteIfChanged(path, data)`               | Writes only if content differs; returns `(changed, err)`   |
 | `WriteIfChangedWithPerm(path, data, perm)` | Idempotent write with an explicit file permission          |
-| `WriteFunc(path, fn)`             | Streams content via callback, no TOCTOU check              |
-| `WriteFuncWithPerm(path, fn, p)`  | Streams content with explicit permission, no TOCTOU check  |
-| `WriteFuncVerified(path, fn, fp)` | Streams content via callback with TOCTOU check             |
-| `ErrConcurrentModification`       | Sentinel error: file changed between read and write        |
+| `WriteFunc(path, fn)`                      | Streams content via callback, no TOCTOU check              |
+| `WriteFuncWithPerm(path, fn, p)`           | Streams content with explicit permission, no TOCTOU check  |
+| `WriteFuncVerified(path, fn, fp)`          | Streams content via callback with TOCTOU check             |
+| `ErrConcurrentModification`                | Sentinel error: file changed between read and write        |
 
 ## Design decisions
 

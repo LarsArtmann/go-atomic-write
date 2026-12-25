@@ -97,3 +97,6 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 # <<< buildflow-managed (.gitignore) <<<
+
+# docs-gates pre-flight land-parity ledger (local editor state, never shared)
+.docs-gates-preflight.json

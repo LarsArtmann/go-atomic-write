@@ -89,30 +89,25 @@ func WriteVerified(path string, data []byte, fingerprint Fingerprint) error {
 // ErrConcurrentModification. First-write (file does not exist) uses a plain
 // atomic write — there is no prior content to protect.
 func WriteIfChanged(path string, data []byte) (bool, error) {
-	existing, err := FingerprintFile(path)
-	if err != nil {
-		return false, err
-	}
+	return writeIfChanged(path, data, nil)
+}
 
-	// First write: file does not exist yet — no content to compare or protect.
-	if existing.IsZero() {
-		err = Write(path, data)
-
-		return true, err
-	}
-
-	// Content unchanged — skip the write entirely.
-	if FingerprintFromBytes(data) == existing {
-		return false, nil
-	}
-
-	// Content differs — verified write catches concurrent modification.
-	err = WriteVerified(path, data, existing)
-	if err != nil {
-		return false, err
-	}
-
-	return true, nil
+// WriteIfChangedWithPerm writes data to path only if it differs from the
+// current on-disk content, staging the write with an explicit file
+// permission. Returns changed=true if the file was written, false if the
+// content was identical and the write was skipped.
+//
+// The decision tree matches WriteIfChanged. A first write (file does not
+// exist) is created with perm; a content change is verified against the
+// on-disk fingerprint and staged with perm — the explicit permission takes
+// precedence over an existing file's current mode. An unchanged file is left
+// completely untouched: a skipped write does not chmod, bump mtime, or
+// trigger file watchers.
+//
+// Use WriteIfChanged instead to preserve an existing file's mode (or the
+// 0o644 default for new files).
+func WriteIfChangedWithPerm(path string, data []byte, perm fs.FileMode) (bool, error) {
+	return writeIfChanged(path, data, &perm)
 }
 
 // WriteFunc writes to path via a streaming callback with crash durability.

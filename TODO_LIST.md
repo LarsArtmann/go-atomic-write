@@ -49,6 +49,7 @@
 | Visual-regression screenshot harness for header/docs/OG surfaces (the smoke suite covers the landing page only)                                                                                                                                                 | 🔴 TODO    | Low    | M      | routed from `docs/status/2026-11-04_02-06…` row 45 (docs-gates audit 2026-11-04)                            |
 | File the CV Go-test chronic red (10/10 jobs failing on every master commit) after confirming the concurrent storm session does not own it                                                                                                                       | 🔴 TODO    | Low    | S      | `docs/status/2026-11-04_05-36…` f.24                                                                        |
 | Wire the docs-gates battery into CI (it is manual-only today — every gate has been green only when a session remembers to run it; the 2026-11-04 audit-all drift went unnoticed until the next session's sweep)                                                 | 🔴 TODO    | Low    | M      | `nix run github:Artmann-Technologies/docs-gates -- run .`; routed from `docs/status/2026-11-04_19-35…` f.33 |
+| Vacuum the 1.07 GB BuildFlow state DB (preflight warning) — compact or archive+recreate the database; disk bloat from the result cache                                                          | 🔴 TODO    | Low    | S      | routed from `docs/status/2026-11-24_06-26…` §f.26                                                           |
 
 ---
 

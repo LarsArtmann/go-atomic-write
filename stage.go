@@ -37,6 +37,7 @@ func prepareTempPath(path string) (string, fs.FileMode, error) {
 // failing at temp-file creation with a bare ENOENT. All public write
 // entrypoints stage through this function.
 func tempPathFor(path string) (string, error) {
+	//nolint:gosec // parentDirPerm deliberately mirrors the standard tools' cache/config directory default (0o755, umask-narrowed); G301's 0750 ceiling would drop group access beyond stdlib conventions.
 	if mkdirErr := os.MkdirAll(filepath.Dir(path), parentDirPerm); mkdirErr != nil {
 		return "", fmt.Errorf("creating parent directory for %s: %w", path, mkdirErr)
 	}

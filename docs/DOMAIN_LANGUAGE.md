@@ -32,6 +32,7 @@ TOCTOU check; a `*Verified` write adds fingerprint verification under an exclusi
 | WriteWithPerm        | Like `Write` but with an explicit `fs.FileMode` instead of preserve/default     | Installs, fixtures, or any caller that must not inherit the old mode      |
 | WriteVerified        | Stage `.tmp` → fsync → lock → re-read → verify fingerprint → atomic rename      | TOCTOU protection. Zero-value fingerprint means "file must not yet exist" |
 | WriteIfChanged       | Fingerprint disk → skip if unchanged, else `Write`/`WriteVerified`              | Idempotent writes for config files and code generators                    |
+| WriteIfChangedWithPerm | Like `WriteIfChanged` but pins the file mode; a skipped write does not chmod | Codegen outputs that need a pinned mode (e.g. 0600 secrets) and no-op re-runs |
 | WriteFunc            | Like `Write` but streams content via a callback (64KB buffer)                   | Large or incrementally-produced content                                   |
 | WriteFuncWithPerm    | Like `WriteFunc` but with an explicit `fs.FileMode` instead of preserve/default | Streaming exports that must land with a pinned mode (e.g. 0600 PII dumps) |
 | WriteFuncVerified    | Like `WriteFunc` but with TOCTOU fingerprint verification                       | Streaming content that must be race-safe                                  |

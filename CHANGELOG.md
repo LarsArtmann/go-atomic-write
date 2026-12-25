@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- Nothing yet.
+- **`WriteIfChangedWithPerm(path, data, perm)`** — idempotent atomic writes with an explicit file permission, the same-gap fix for `WriteIfChanged` that `WriteFuncWithPerm` (v0.7.0) was for `WriteFunc`: `WriteIfChanged` always staged through `Write`/`WriteVerified`, so a first write landed 0644 no matter what, and a consumer wanting no-op re-runs AND a pinned mode had to hand-roll the fingerprint decision tree (including the `ErrConcurrentModification` race check). The variant runs the same decision tree: a first write is created with `perm`, a content change is staged with `perm` (the explicit permission takes precedence over the existing mode, no chmod-after-rename window), and an unchanged file is left completely untouched — a skipped write does not chmod, bump mtime, or trigger file watchers. Parameter order follows the package convention of putting the distinguishing argument last.
 
 ### Fixed
 

@@ -217,8 +217,8 @@ commitments. Ordered roughly by impact._
     stable when both satisfy `^1.7.1 || <beta>`) — re-verify against current pnpm.
 12. Investigate the local HTTPS/egress flakiness (api.github.com + registries
     unreachable while SSH works) — it degraded this session repeatedly.
-13. Add the gh-outage fallback to AGENTS.md gotchas: use `fetch` against
-    api.github.com with the FULL SHA when `gh run list` "unreachable".
+13. ~~Add the gh-outage fallback to AGENTS.md gotchas: use `fetch` against~~ done — 2026-12-25;GitHub-outage fallback appended to the FULL-SHA gotcha in AGENTS.md (fetch against api.github.com with the FULL SHA when gh is unreachable)
+    ~~api.github.com with the FULL SHA when `gh run list` "unreachable".~~
 
 **Release / CI lane**
 
@@ -242,7 +242,7 @@ commitments. Ordered roughly by impact._
     to close the `--no-verify` formatting gap.
 23. Re-run `buildflow -s golangci-lint` with `BUILDFLOW_NO_RESULT_CACHE=1` as an
     independent second opinion on the release commit.
-24. Verify FEATURES.md reflects `WriteFuncWithPerm` as DONE (not checked this session).
+24. ~~Verify FEATURES.md reflects `WriteFuncWithPerm` as DONE (not checked this session).~~ done — 2026-12-25;FEATURES.md explicit-perms row now reads shipped v0.7.0 with line refs refreshed;verified during the issue-25 WriteIfChangedWithPerm session
 25. Rebuild/reinstall the BuildFlow binary (preflight warned: built at `769b3a4`, repo
     HEAD `d8d38ec`) so policy behavior matches the repo.
 26. VACUUM the 1.07 GB BuildFlow state DB (preflight warning).
@@ -271,7 +271,7 @@ commitments. Ordered roughly by impact._
 
 **Process / meta lane**
 
-38. HARVEST this report into TODO_LIST.md (near-term) and ROADMAP.md (idea-grade).
+38. ~~HARVEST this report into TODO_LIST.md (near-term) and ROADMAP.md (idea-grade).~~ done — 2026-12-25;remainder harvested into TODO_LIST.md as the BuildFlow-state-vacuum row (f.26);items 13/24/45 resolved inline the same day
 39. Archive the oldest unarchived docs/status reports (cadence gate: oldest was 19/21
     days at session start).
 40. Annotate this report after the consumer bumps land (docs-health ANNOTATE mode).
@@ -283,8 +283,8 @@ commitments. Ordered roughly by impact._
     ritual in AGENTS.md.
 44. Improve poll discipline for flaky networks: one background job, long sleeps,
     channel switch on first failure — codify in AGENTS.md gotchas.
-45. Sweep `/tmp/release-verify` and `/tmp/release-notes-v0.7.0.md` (transient
-    artifacts; the notes file could move into the repo for reuse).
+45. ~~Sweep `/tmp/release-verify` and `/tmp/release-notes-v0.7.0.md` (transient~~ done — 2026-12-25;both /tmp artifacts already absent (tmp wiped 2026-12-11);nothing to sweep
+    ~~artifacts; the notes file could move into the repo for reuse).~~
 46. Post-v1 planning: API-stability review of the *Perm family before 1.0 (naming
     convention now fixed: perm-last).
 47. Roadmap: `io.Reader`-source write variant (stream from a reader rather than a

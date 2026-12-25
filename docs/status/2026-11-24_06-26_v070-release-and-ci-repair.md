@@ -41,10 +41,10 @@ parent-directory auto-creation) shipped at 2026-11-23 ~02:00 CET.
    since v0.6.2; the post-v0.6.2 `og-image.svg` ink tweak was already rasterized in
    commit `4f0d555`; regenerated locally and compared: 0 pixels differ.
 6. **Race-test CI failure fixed** — `TestTempPathForFixedSuffixIsDeterministic`
-   hardcoded `/data/config.json`; since `tempPathFor` now `MkdirAll`s the parent, CI's
+   hardcoded `/data/config.json`; since `tempPathFor` now runs `MkdirAll` on the parent, CI's
    non-root runner got `mkdir /data: permission denied`. Test now derives its path from
    `t.TempDir()` (`stage_collision_test.go`).
-7. **docs-gates F/spacing failures fixed** — the `` `MkdirAll`s `` glued-suffix
+7. **docs-gates F/spacing failures fixed** — the `MkdirAll` glued-suffix
    constructions in CHANGELOG.md and README.md reworded to "runs `MkdirAll` on".
 8. **Website typecheck failure root-caused and reverted** — the 2026-11-22 dep bump
    (astro 7.4.13 / rolldown 1.3.3) re-resolved `@astrojs/astro2tsx`'s wasm peer to
@@ -83,7 +83,7 @@ parent-directory auto-creation) shipped at 2026-11-23 ~02:00 CET.
     conflict, docs-gates inline-code spacing rule, `t.TempDir()` requirement now that
     staging creates parent dirs.
 18. **Self-inflicted docs-gates trip caught before push** — the first AGENTS.md lesson
-    text quoted the offending `` `MkdirAll`s `` pattern as an example and tripped the
+    text quoted the offending `MkdirAll` glued-suffix pattern as an example and tripped the
     same F/spacing rule; caught locally via docs-gates before push, reworded
     (`38dbb9d`), all doc gates green.
 19. **Final HEAD CI green** — CI run 45097904170 on `38dbb9d` success.

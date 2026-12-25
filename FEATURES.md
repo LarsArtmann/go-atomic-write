@@ -17,8 +17,8 @@
 > delivers it AND confirm it works. If you're unsure, it's `PARTIALLY_FUNCTIONAL`
 > at best, never round up.
 
-> Line references re-verified 2026-11-03 against the source split
-> (`atomicwrite.go` / `fingerprint.go` / `stage.go` / `commit.go`).
+> Line references re-verified 2026-12-25 against the source split
+> (`atomicwrite.go` / `writeifchanged.go` / `fingerprint.go` / `stage.go` / `commit.go`).
 
 ## Core write API
 

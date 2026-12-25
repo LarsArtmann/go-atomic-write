@@ -30,7 +30,7 @@
 3. **pkg.go.dev verification and `go get @v0.8.0` resolution** — requires the release.
 4. **Website deploy** — rides the release (`firebase deploy --only hosting:atomicwrite` works locally without the CI secret).
 5. **Real-Windows test leg and CI windows/macos TEST jobs** — pre-existing TODO rows, untouched.
-6. **Pre-1.0 API-stability review of the *Perm family** — the family now has four public combos; whether `WriteVerifiedWithPerm` / `WriteFuncVerifiedWithPerm` should exist publicly is undecided (v0.7.0 report items 21 and 46, still routed).
+6. *_Pre-1.0 API-stability review of the _Perm family__ — the family now has four public combos; whether `WriteVerifiedWithPerm` / `WriteFuncVerifiedWithPerm` should exist publicly is undecided (v0.7.0 report items 21 and 46, still routed).
 
 ## d) TOTALLY FUCKED UP
 

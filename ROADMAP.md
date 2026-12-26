@@ -49,8 +49,6 @@ Raw ideas:
 - Search Console submission + custom-domain canonicalization follow-through
 - RSS/Atom feed, print stylesheet for docs, accessibility statement page, prefetch strategy tuning
 - `siteConfig` JSON projection so build scripts consume the module path without importing TypeScript
-- DNS: `atomicwrite.lars.software` and `go-atomic-write.lars.software` custom
-  domains (external dependency — Namecheap DNS via Terraform)
 
 ### 4. Toward v1.0.0 stability
 
@@ -63,7 +61,6 @@ Raw ideas:
 - API-surface compat test (golden signatures snapshot) so breaking changes are explicit, not accidental
 - Document the v1.0.0 compatibility guarantee and what counts as a breaking change
 - Release automation (`release.yml` tag-based GitHub releases) before cutting v1.0.0
-- Decide the release convention: keep tagging 0.x as GitHub `--prerelease` (skill convention) or switch to stable releases at v1.0
 
 ## Non-goals
 
